@@ -1,0 +1,198 @@
+#!/bin/sh
+
+# ==============================================================================
+# 99-custom-settings — 派生自 wuziwei/ponwrt-AN7581 原版，已移除 IPTV 相关：
+#   - 删除 br-iptv / pon0.45/pon0.50 VLAN 桥接与 iptv 防火墙 zone
+#   - 删除 rtp2httpd / msd_lite / udpxy 配置与 iptv.m3u 改写
+#   - 删除 Maofan 主题与 Tailscale 相关段落
+# 保留：硬件流卸载 + Honk/PPE 门控、CPU 调优、NTP/DNS/防火墙优化、PON 配置备份。
+# CI 中由 workflow 覆盖到 files/etc/uci-defaults/99-custom-settings。
+# ==============================================================================
+
+# 1. 基础网络调优与禁用 br-lan IGMP Snooping（防止 mDNS/HomeKit/NDP 组播被 260s 老化剪枝；本版本不含 IPTV）
+uci -q batch <<'UCIEOF'
+set network.globals.packet_steering='0'
+set network.@device[0].igmp_snooping='0'
+set network.wan.sourcefilter='0'
+commit network
+UCIEOF
+if [ -f /etc/init.d/packet_steering ]; then
+    /etc/init.d/packet_steering disable 2>/dev/null || true
+    /etc/init.d/packet_steering stop 2>/dev/null || true
+fi
+
+# 1.1 默认全开启 Firewall4 硬件流卸载、关闭 FullCone 与原生 mtu_fix，并接入 Honk/PPE 精确门控
+uci -q batch <<'UCIEOF'
+set firewall.@defaults[0].flow_offloading='1'
+set firewall.@defaults[0].flow_offloading_hw='1'
+set firewall.@defaults[0].fullcone='0'
+set firewall.honk_ppe_gate=include
+set firewall.honk_ppe_gate.type='script'
+set firewall.honk_ppe_gate.path='/usr/libexec/honk-ppe-gate.sh'
+set firewall.honk_ppe_gate.fw4_compatible='1'
+set firewall.honk_ppe_gate.enabled='1'
+commit firewall
+UCIEOF
+
+# 清理旧版重复的 mss_clamp include 与无效的 proxy (tun0) zone
+uci -q delete firewall.mss_clamp 2>/dev/null || true
+uci -q delete firewall.proxy 2>/dev/null || true
+uci -q delete firewall.lan_proxy 2>/dev/null || true
+uci -q delete firewall.proxy_lan 2>/dev/null || true
+uci -q delete firewall.proxy_wan 2>/dev/null || true
+rm -f /etc/nftables.d/99-mss-clamp.nft 2>/dev/null || true
+
+if ! uci -q get firewall.@zone[1].network | grep -qw 'wan_6'; then
+    uci -q add_list firewall.@zone[1].network='wan_6'
+fi
+uci -q commit firewall
+
+# 1.2 预置 LuCI 默认主题为 Vantage、提升 uhttpd 并发，并按需启用 HTTPS 监听（保持非强制跳转以兼容自定义 HTTP 端口）
+uci -q batch <<'UCIEOF'
+set luci.themes.Vantage='/luci-static/vantage'
+set luci.main.mediaurlbase='/luci-static/vantage'
+commit luci
+set uhttpd.main.max_requests='16'
+set uhttpd.main.redirect_https='0'
+UCIEOF
+if [ -f /lib/libustream-ssl.so ] && { [ -x /usr/sbin/px5g ] || [ -x /usr/bin/openssl ] || { [ -s /etc/uhttpd.crt ] && [ -s /etc/uhttpd.key ]; }; } && [ -z "$(uci -q get uhttpd.main.listen_https)" ]; then
+    uci -q add_list uhttpd.main.listen_https='0.0.0.0:443'
+    uci -q add_list uhttpd.main.listen_https='[::]:443'
+fi
+uci -q commit uhttpd
+chmod -x /usr/libexec/rpcd/luci.airoha_npu.bak 2>/dev/null || true
+
+# 1.2b 收敛无线默认稳定性与兼容性参数（关闭 11k/11v 强漫游、关闭 disassoc_low_ack/PMF/auth_cache 防误踢与异构 AP 冲突，仅禁用多播转单播并降噪日志）
+for iface in default_radio0 default_radio1; do
+    if uci -q get "wireless.$iface" >/dev/null 2>&1; then
+        uci -q set "wireless.$iface.ieee80211k=0"
+        uci -q set "wireless.$iface.bss_transition=0"
+        uci -q set "wireless.$iface.ieee80211v=0"
+        uci -q set "wireless.$iface.disassoc_low_ack=0"
+        uci -q set "wireless.$iface.auth_cache=0"
+        uci -q set "wireless.$iface.ieee80211w=0"
+        uci -q set "wireless.$iface.multicast_to_unicast=0"
+        uci -q set "wireless.$iface.log_level=3"
+    fi
+done
+uci -q commit wireless 2>/dev/null || true
+
+# 4. 代理与网络配置目录预置、赋予统一调优与门控脚本权限并清理旧冲突脚本残留
+mkdir -p /etc/honk
+rm -f /etc/hotplug.d/net/99-wifi-affinity /usr/sbin/pin-wifi-cpus.sh /etc/hotplug.d/net/98-pppoe-rps /etc/hotplug.d/net/99-multicast /etc/sysctl.d/98-bt-conntrack.conf /etc/sysctl.d/99-bt-ppe-tuning.conf /etc/sysctl.d/99-custom-net-optimization.conf /etc/sysctl.d/99-memory-optimized.conf /etc/sysctl.d/30-network-buffers.conf /etc/sysctl.d/20-airoha-memory.conf /etc/init.d/mt7916_affinity /etc/rc.d/S99mt7916_affinity 2>/dev/null || true
+if [ -f /etc/crontabs/root ] && grep -q "npu-p7-watchdog.sh" /etc/crontabs/root 2>/dev/null; then
+    sed -i '/npu-p7-watchdog\.sh/d' /etc/crontabs/root 2>/dev/null || true
+fi
+chmod +x /usr/libexec/mt7916-cpu-affinity.sh /etc/hotplug.d/net/99-mt7916-cpu-affinity /etc/hotplug.d/net/50-fw4-bridge-reload /usr/libexec/ponwrt-net-tuning.sh /usr/libexec/honk-ppe-gate.sh /etc/hotplug.d/net/98-ponwrt-net /etc/hotplug.d/iface/98-ponwrt-tuning 2>/dev/null || true
+chmod +x /etc/hotplug.d/iface/90-ipv6-fix 2>/dev/null || true
+
+# 6. 启用 ZRAM lzo-rle 压缩算法（与固件内置 zram-swap 保持一致）
+uci -q set system.@system[0].zram_comp_algo='lzo-rle'
+uci -q commit system
+
+# 8. QWRT 经典性能调优：iperf3 测速绑定 Core 3、wget 证书防抖、dnsmasq 降噪
+sed -i '/iperf3=/d' /etc/profile 2>/dev/null
+echo "alias iperf3='iperf3 -A 3'" >> /etc/profile
+echo 'hsts=0' > /root/.wgetrc
+sed -i '/log-facility/d' /etc/dnsmasq.conf 2>/dev/null
+echo "log-facility=/dev/null" >> /etc/dnsmasq.conf
+
+# 9. 烽火 (FiberHome) PON 认证与代理配置跨版本升级自动保护机制
+SYSUPGRADE_CONF="/etc/sysupgrade.conf"
+for path in "/usr/bin/honk" "/usr/bin/honk-core" "/etc/honk" "/etc/config/honk" "/etc/config/pon" "/etc/fiberhome_pon_backup.uci" "/etc/fiberhome_pon_info.txt" "/etc/nftables.d/30-sidestore.nft"; do
+    if ! grep -q "^$path$" "$SYSUPGRADE_CONF" 2>/dev/null; then
+        echo "$path" >> "$SYSUPGRADE_CONF"
+    fi
+done
+
+if [ -x /usr/sbin/backup-fiberhome-pon.sh ] && [ -f /etc/config/pon ]; then
+    /usr/sbin/backup-fiberhome-pon.sh 2>/dev/null || true
+elif [ -x /usr/sbin/restore-fiberhome-pon.sh ] && [ ! -s /etc/config/pon ] && [ -f /etc/fiberhome_pon_backup.uci ]; then
+    /usr/sbin/restore-fiberhome-pon.sh 2>/dev/null || true
+fi
+
+# 10. CPU 满频 performance (1.2GHz) 调度与轻量化内存释放
+if [ -f /etc/config/cpufreq ]; then
+    uci -q batch <<'UCIEOF'
+set cpufreq.cpufreq=settings
+set cpufreq.cpufreq.governor0='performance'
+set cpufreq.cpufreq.minfreq0='500000'
+set cpufreq.cpufreq.maxfreq0='1200000'
+set cpufreq.global=settings
+set cpufreq.global.set='1'
+commit cpufreq
+UCIEOF
+fi
+
+/etc/init.d/samba4 disable 2>/dev/null || true
+/etc/init.d/wsdd2 disable 2>/dev/null || true
+
+# 11. SSDP/WSD 组播免连接跟踪 (NOTRACK) 与 4MB TCP 套接字缓冲区
+uci -q batch <<'UCIEOF'
+set firewall.upnp_ssdp_notrack=rule
+set firewall.upnp_ssdp_notrack.name='UPnP SSDP multicast discovery'
+set firewall.upnp_ssdp_notrack.src='lan'
+set firewall.upnp_ssdp_notrack.family='ipv4'
+set firewall.upnp_ssdp_notrack.proto='udp'
+set firewall.upnp_ssdp_notrack.dest_ip='239.255.255.250'
+set firewall.upnp_ssdp_notrack.dest_port='1900'
+set firewall.upnp_ssdp_notrack.target='NOTRACK'
+
+set firewall.wsd_ipv4_notrack=rule
+set firewall.wsd_ipv4_notrack.name='WSD IPv4 multicast discovery'
+set firewall.wsd_ipv4_notrack.src='lan'
+set firewall.wsd_ipv4_notrack.family='ipv4'
+set firewall.wsd_ipv4_notrack.proto='udp'
+set firewall.wsd_ipv4_notrack.dest_ip='239.255.255.250'
+set firewall.wsd_ipv4_notrack.dest_port='3702'
+set firewall.wsd_ipv4_notrack.target='NOTRACK'
+
+set firewall.wsd_ipv6_notrack=rule
+set firewall.wsd_ipv6_notrack.name='WSD IPv6 multicast discovery'
+set firewall.wsd_ipv6_notrack.src='lan'
+set firewall.wsd_ipv6_notrack.family='ipv6'
+set firewall.wsd_ipv6_notrack.proto='udp'
+set firewall.wsd_ipv6_notrack.dest_ip='ff02::c'
+set firewall.wsd_ipv6_notrack.dest_port='3702'
+set firewall.wsd_ipv6_notrack.target='NOTRACK'
+commit firewall
+UCIEOF
+
+# 12. 预置中国标准时间 (Asia/Shanghai)、512KB 日志缓冲与启用本地 NTP Server (配合 ntp_redirect 消除黑洞)
+uci -q batch <<'UCIEOF'
+set system.@system[0].timezone='CST-8'
+set system.@system[0].zonename='Asia/Shanghai'
+set system.@system[0].log_size='512'
+set system.ntp.enable_server='1'
+commit system
+UCIEOF
+/etc/init.d/system reload 2>/dev/null || true
+/etc/init.d/sysntpd restart 2>/dev/null || true
+
+# 13. 强制重定向局域网 NTP (UDP 123) 请求至路由器本地已开启监听的 NTP 服务
+if [ -z "$(uci -q get firewall.ntp_redirect)" ]; then
+    uci -q batch <<'UCIEOF'
+set firewall.ntp_redirect=redirect
+set firewall.ntp_redirect.name='Redirect-NTP'
+set firewall.ntp_redirect.src='lan'
+set firewall.ntp_redirect.proto='udp'
+set firewall.ntp_redirect.src_dport='123'
+set firewall.ntp_redirect.target='DNAT'
+commit firewall
+UCIEOF
+fi
+
+# 14. 通告 LAN IPv6 RA Path MTU=1492（匹配 PPPoE 1492，消除 IPv6 UDP/QUIC 分片或 PTB 黑洞；不影响内网 IPv4 1500 MTU）
+if uci -q get dhcp.lan >/dev/null 2>&1; then
+    uci -q set dhcp.lan.ra_mtu='1492'
+    uci -q commit dhcp
+fi
+
+# 15. 移除 Dropbear 物理网口硬绑定 (-l br-lan)，允许经受信任 VPN 接口直连 SSH（wan 仍由 fw4 默认拒绝）
+if uci -q get dropbear.main.DirectInterface >/dev/null 2>&1; then
+    uci -q delete dropbear.main.DirectInterface
+    uci -q delete dropbear.main._direct
+    uci -q commit dropbear
+fi
+
+exit 0
