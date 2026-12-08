@@ -216,6 +216,22 @@ jobs:
           ./scripts/feeds update -a
           ./scripts/feeds install -a
 
+      - name: Run upstream customize.sh (Maofan theme, PON driver patches, LuCI fixes)
+        working-directory: src
+        run: |
+          set -euo pipefail
+          # 上游定制入口：导入 luci-app-airoha-npu / footstrap / Maofan 三包，
+          # 给 pon_drivers 打 XG-PON RX MBI recovery 等补丁，修 LuCI Web 刷机超时。
+          # 必须在 feeds update/install 之后跑（PON 补丁段需要 feeds 目录就位）。
+          bash scripts/customize.sh
+          echo "=== customize.sh 产物检查 ==="
+          for pkg in maofan-data luci-theme-maofan luci-app-maofan; do
+            test -f "package/$pkg/Makefile" || { echo "❌ 缺少 package/$pkg" >&2; exit 1; }
+          done
+          echo "✅ Maofan 三包已导入源码树"
+          grep -q "xgpon_rx_overrun_recovery" feeds/pon_drivers/airoha-xpon/src/airoha-xpon-xgpon.c \
+            && echo "✅ XG-PON RX MBI recovery 补丁已应用" || echo "⚠️ 未检出 MBI recovery 标记"
+
       - name: Configure (${{ matrix.device }})
         working-directory: src
         run: |
@@ -234,6 +250,8 @@ jobs:
           grep -E '^CONFIG_TARGET_DEVICE_airoha_an7581_DEVICE_.*=y$' .config || true
           echo "===== honk full stack ====="
           grep -E '^CONFIG_PACKAGE_(honk|luci-app-honk|luci-lib-daeuniverse)=y$' .config || true
+          echo "===== maofan theme ====="
+          grep -E '^CONFIG_PACKAGE_(maofan-data|luci-theme-maofan|luci-app-maofan)=y$' .config || { echo "❌ Maofan 主题未被选中（幽灵符号？customize.sh 是否运行？）" >&2; exit 1; }
           echo "===== plugin whitelist ====="
           grep -E '^CONFIG_PACKAGE_(ddns-scripts|luci-app-ddns|vlmcsd|luci-app-vlmcsd|openlist|luci-app-openlist)=y$' .config || true
           echo "===== wireless packages (hg5585f only) ====="
