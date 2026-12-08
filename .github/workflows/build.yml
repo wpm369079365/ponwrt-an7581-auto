@@ -193,13 +193,15 @@ jobs:
           set -euo pipefail
           # 用本仓库的无 IPTV 版覆盖上游 99-custom-settings
           cp ../files/etc/uci-defaults/99-custom-settings files/etc/uci-defaults/99-custom-settings
-          echo "=== 确认覆盖后无 IPTV 相关配置 ==="
-          if grep -qiE "br-iptv|rtp2httpd|msd_lite|set network.iptv|firewall.iptv" files/etc/uci-defaults/99-custom-settings; then
+          echo "=== 确认覆盖后无 IPTV 相关配置（只看实际配置行，忽略注释）==="
+          # 去掉注释行后再检查，避免头部"删除 br-iptv"说明文字误报
+          ACTIVE=$(grep -vE '^\s*#' files/etc/uci-defaults/99-custom-settings)
+          if printf '%s\n' "$ACTIVE" | grep -qiE "br-iptv|rtp2httpd|msd_lite|set network.iptv|firewall.iptv|network.br_iptv|network.iptv=|iptv.m3u"; then
             echo "❌ 仍有 IPTV 配置残留" >&2
-            grep -niE "br-iptv|rtp2httpd|msd_lite|network.iptv|firewall.iptv" files/etc/uci-defaults/99-custom-settings >&2
+            printf '%s\n' "$ACTIVE" | grep -niE "br-iptv|rtp2httpd|msd_lite|network.iptv|firewall.iptv|iptv.m3u" >&2
             exit 1
           fi
-          echo "✅ 无 IPTV 配置"
+          echo "✅ 无 IPTV 配置（实际配置行）"
 
       - name: Strip WED/WiFi patches (xg140md, no wireless)
         if: matrix.patches == 'strip-wed'
