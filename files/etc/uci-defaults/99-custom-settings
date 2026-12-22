@@ -53,6 +53,9 @@ set luci.themes.Vantage='/luci-static/vantage'
 set luci.themes.Maofan='/luci-static/maofan'
 set luci.main.mediaurlbase='/luci-static/maofan'
 commit luci
+# 左上角品牌：MaoFan 主题读 maofan.main.brand_title，为空则回退显示 version.distname(PONWRT)
+set maofan.main.brand_title='Mr.W'
+commit maofan
 set uhttpd.main.max_requests='16'
 set uhttpd.main.redirect_https='0'
 UCIEOF
