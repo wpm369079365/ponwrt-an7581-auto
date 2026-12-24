@@ -1,1 +1,146 @@
-IyEvdXNyL2Jpbi9lbnYgYmFzaAojID09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQojIHBhdGNoLXN0cmlwLXdlZC5zaCDigJQg5Li65peg5peg57q/55qEIFhHLTE0MEctTUQg5Yml56a7IFdFRC9XaUZpIOWGheaguOihpeS4gQojCiMg6IOM5pmv77yaCiMgICBYRy0xNDBHLU1EIOaXoCBXaUZpIOehrOS7tu+8jFdFRO+8iFdpcmVsZXNzIEV0aGVybmV0IERpc3BhdGNo77yJL01UNzkxNiBOUFUg5Y246L29CiMgICDooaXkuIHlr7nlroPml6DnlKjvvIzkuJTkvJrlvJXlhaXml6Dnur/nm7jlhbPkvp3otZbjgILkvYbkuIrmuLjooaXkuIHmoIjlrZjlnKjkvp3otZblhbPns7vvvJoKIyAgICAgLSA5OTEg6KGl5LiB5Yig6Zmk5LqGIGFpcm9oYV9wcGVfZmx1c2hfc3JhbV9lbnRyaWVzIOmHjOeahOWxgOmDqCBgaW50IGVycmAg5aOw5piO77yMCiMgICAgICAg5L6d6LWWIDk5MiDooaXkuIHmiorlpJblsYLlo7DmmI7ooaXmiJAgYGludCBpLCBlcnI7YOOAggojICAgICAtIDk5MiDlkIzml7blubLkuKTku7bkuovvvJooYSkgcHBlLmMg55qEIGVyciDlo7DmmI7kv67lpI3vvIjmnInnur/kuZ/pnIDopoHvvIkKIyAgICAgICAgICAgICAgICAgICAgICAgIChiKSBhaXJvaGFfd2VkLmMg55qEIFdFRCDpgILphY3vvIjku4Xml6Dnur/pnIDopoHvvIkKIyAgIOiLpeeugOWNleWIoOaOiSA5OTLvvIw5OTEg5Lya57yW6K+R5aSx6LSl77yaYGFpcm9oYV9wcGUuYzoxNjQ3OiAnZXJyJyB1bmRlY2xhcmVkYOOAggojCiMg5pa55qGI77yaCiMgICAxLiDliKDmjonnuq8gV0VEL1dpRmkg6KGl5LiB77yaOTkwLTAxLCA5OTAtMDIsIDk5MiwgOTkzLCA5OTQsIDk5NiwgOTk3LAojICAgICAgOTk4LTEwLzExLzEy77yIZGlyZWN0IGludHJhLWJzcyBvZmZsb2Fk77yM5L6d6LWWIGFpcm9oYV93ZWQuYyDkuI4gYWlyb2hhX2ludHJhX3RlbXBsYXRl77yJ44CBCiMgICAgICA5OTgtMTTvvIhJUHY2IFdFRC9icmlkZ2UgU01BQ++8jOesrCA5IOWPguaVsCBpc19icmlkZ2Ug5LiOIFdFRCDliIbmlK/kvp3otZbliY3ov7DooaXkuIHvvInjgIEKIyAgICAgIDk5OC0xNu+8iFdFRCBTRVIgSVJRL1dETUEgcmVzdGFydO+8jOS7heaUuSBhaXJvaGFfd2VkLmPvvIkKIyAgIDIuIOS7juS4iua4uCA5OTIg6YeM5Yqo5oCB5o+Q5Y+WIHBwZS5jIOeahCBlcnIg5aOw5piO5L+u5aSNIGh1bmvvvIzlj6blrZjkuLrni6znq4vooaXkuIHmlL7lm57jgIIKIyAgICAgIOWKqOaAgeaPkOWPlu+8iOiAjOmdnuehrOe8luegge+8iemBv+WFjeS4iua4uCBhaXJvaGFfcHBlLmMg6KGM5Y+35ryC56e75a+86Ie06KGl5LiB5aSx5pWI44CCCiMKIyAgIDMuIDk5OC0wMSDlkIzml7bmlLkgYWlyb2hhX3BwZS5jIOS4jiBhaXJvaGFfd2VkLmPvvJoKIyAgICAgICAgLSBhaXJvaGFfd2VkLmMg55SxIDk5MC0wMiDmlrDlu7rvvIjllK/kuIDliJvlu7rogIXvvInvvIzmnKzlj5jkvZPlt7LliKAgOTkwLTAy77yMCiMgICAgICAgICAg6K+l5paH5Lu25LiN5a2Y5ZyoIOKGkiDmlbTlnZfooaXkuIHml6Dms5XlupTnlKjjgIIKIyAgICAgICAgLSDkvYblroPnmoQgYWlyb2hhX3BwZS5jIOaute+8iOemgeeUqCBBTjc1ODEgTEFOIEdETSDlh7rlj6PnmoQgSUIyX0ZBU1RfUEFUSO+8iQojICAgICAgICAgIOaYr+e6r+aciee6v+S/ruWkje+8jFhHLTE0MEctTUQg5ZCM5qC36ZyA6KaB44CCCiMgICAgICDmlYXkuI4gOTkyIOWQjOazle+8muS7jiA5OTgtMDEg6YeM5o+Q5Y+WIGFpcm9oYV9wcGUuYyDmrrXvvIzlj6blrZjkuLrni6znq4vooaXkuIHmlL7lm57jgIIKIwojIOeUqOazle+8mmJhc2ggc2NyaXB0cy9wYXRjaC1zdHJpcC13ZWQuc2ggPOa6kOeggeaguei3r+W+hD4KIyA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0Kc2V0IC1ldW8gcGlwZWZhaWwKClJPT1Q9IiR7MTotLn0iCmNkICIkUk9PVCIKClBBVENIX0RJUj0idGFyZ2V0L2xpbnV4L2Fpcm9oYS9wYXRjaGVzLTYuMTgiClsgLWQgIiRQQVRDSF9ESVIiIF0gfHwgeyBlY2hvICJbc3RyaXAtd2VkXSDnvLrlsJEgJFBBVENIX0RJUiIgPiYyOyBleGl0IDE7IH0KCmVjaG8gIltzdHJpcC13ZWRdIOa6kOeggeaguTogJChwd2QpIgoKY2QgIiRQQVRDSF9ESVIiCgojIC0tLSAxLiDliKDpmaTnuq8gV0VEL1dpRmkg6KGl5LiBIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCldFRF9QQVRDSEVTPSgKICAiOTkwLTAxLW5ldC1ldGhlcm5ldC1zaGFyZS1tdGstd2VkLW9wcy1hbmQtcHJpdmF0ZS1oZWFkZXIucGF0Y2giCiAgIjk5MC0wMi1uZXQtYWlyb2hhLWFkZC1BTjc1ODEtV0VELXN1cHBvcnQucGF0Y2giCiAgIjk5Mi1uZXQtYWlyb2hhLXdlZC1maXgtNi4xOC42MC1hZGFwdGF0aW9ucy5wYXRjaCIKICAiOTkzLW5ldC1haXJvaGEtbnB1LXdsYW4tb2ZmbG9hZC1jb21wYXQucGF0Y2giCiAgIjk5NC1uZXQtYWlyb2hhLW5wdS1tdDc5MTYtOThrLXJ4LWNvbXBhdC5wYXRjaCIKICAiOTk2LW5ldC1haXJvaGEtZml4LWFuNzU4MS13bGFuLXJ4LXBwZS1mYXN0cGF0aC1hbmQtcWRtYS1jbmdzdC5wYXRjaCIKICAiOTk2LW5ldC1haXJvaGEtZml4LWlwdjYtd2VkLWFuZC1icmlkZ2Utc21hYy5wYXRjaCIKICAiOTk3LW5ldC1haXJvaGEtd2VkLWZpeC1zZXItaXJxLWFuZC13ZG1hLXJlc3RhcnQucGF0Y2giCiAgIjk5OC0xMC1uZXQtYWlyb2hhLWFkZC1kaXJlY3QtaW50cmEtYnNzLXBwZS1vZmZsb2FkLnBhdGNoIgogICI5OTgtMTEtbmV0LWFpcm9oYS1leHRlbmQtZGlyZWN0LWludHJhLWJzcy1vZmZsb2FkLXRvLWlwdjYucGF0Y2giCiAgIjk5OC0xMi1uZXQtYWlyb2hhLWV4dGVuZC1kaXJlY3QtaW50cmEtYnNzLW9mZmxvYWQtdG8tdWRwLnBhdGNoIgogICI5OTgtMTQtbmV0LWFpcm9oYS1maXgtaXB2Ni13ZWQtYW5kLWJyaWRnZS1zbWFjLnBhdGNoIgogICI5OTgtMTYtbmV0LWFpcm9oYS13ZWQtZml4LXNlci1pcnEtYW5kLXdkbWEtcmVzdGFydC5wYXRjaCIKKQoKU1JDXzk5Mj0iIgpmb3IgcCBpbiAiJHtXRURfUEFUQ0hFU1tAXX0iOyBkbwogIGlmIFsgLWYgIiRwIiBdOyB0aGVuCiAgICBbICIkcCIgPSAiOTkyLW5ldC1haXJvaGEtd2VkLWZpeC02LjE4LjYwLWFkYXB0YXRpb25zLnBhdGNoIiBdICYmIFNSQ185OTI9IiRwIgogICAgcm0gLXYgIiRwIgogIGVsc2UKICAgIGVjaG8gIltzdHJpcC13ZWRdIOaPkOekujogJHAg5LiN5a2Y5Zyo77yI5LiK5ri45Y+v6IO95bey5pS55ZCNL+enu+mZpO+8ie+8jOi3s+i/hyIKICBmaQpkb25lCgojIC0tLSAyLiDku44gOTkyIOaPkOWPliBwcGUuYyDnmoQgZXJyIOWjsOaYjuS/ruWkjSBodW5rIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCmlmIFsgLW4gIiRTUkNfOTkyIiBdOyB0aGVuCiAgIyA5OTIg5Y6f5paH5Lu25bey6KKrIHJt77yM6ZyA5LuOIGdpdCDmgaLlpI3or7vlj5bvvIhDSSDph4zmupDnoIHmmK8gY2xvbmUg55qE77yMZ2l0IHNob3cg5Y+v55So77yJCiAgaWYgZ2l0IHNob3cgIkhFQUQ6dGFyZ2V0L2xpbnV4L2Fpcm9oYS9wYXRjaGVzLTYuMTgvJFNSQ185OTIiID4gL3RtcC85OTItb3JpZy5wYXRjaCAyPi9kZXYvbnVsbDsgdGhlbgogICAgOgogIGVsaWYgWyAtZiAiJFNSQ185OTIiIF07IHRoZW4KICAgIGNwICIkU1JDXzk5MiIgL3RtcC85OTItb3JpZy5wYXRjaAogIGVsc2UKICAgIGVjaG8gIltzdHJpcC13ZWRdIOitpuWRijog5peg5rOV6K+75Y+W5Y6f5aeLIDk5MiDooaXkuIHlhoXlrrnvvIzlsJ3or5XpgJrphY3ljLnphY0iID4mMgogICAgZ2l0IHNob3cgIkhFQUQ6dGFyZ2V0L2xpbnV4L2Fpcm9oYS9wYXRjaGVzLTYuMTgvOTkyLW5ldC1haXJvaGEtd2VkLWZpeC02LjE4LjYwLWFkYXB0YXRpb25zLnBhdGNoIiA+IC90bXAvOTkyLW9yaWcucGF0Y2ggMj4vZGV2L251bGwgfHwgdHJ1ZQogIGZpCgogIGlmIFsgLXMgL3RtcC85OTItb3JpZy5wYXRjaCBdOyB0aGVuCiAgICAjIOaPkOWPliBhaXJvaGFfcHBlLmMg5q6177yI5LuOIC0tLSBhLy4uLi9haXJvaGFfcHBlLmMg5Yiw5LiL5LiA5LiqIC0tLSBhLyDmiJbmlofku7bmnKvlsL7vvIkKICAgIGF3ayAnCiAgICAgIC9eLS0tIGFcL2RyaXZlcnNcL25ldFwvZXRoZXJuZXRcL2Fpcm9oYVwvYWlyb2hhX3BwZVwuYyQvIHsgZm91bmQ9MTsgcHJpbnQ7IG5leHQgfQogICAgICBmb3VuZCAmJiAvXi0tLSBhXC8vIHsgZXhpdCB9CiAgICAgIGZvdW5kICYmIC9eZGlmZiAtLWdpdC8gJiYgIS9haXJvaGFfcHBlXC5jLyB7IGV4aXQgfQogICAgICBmb3VuZCB7IHByaW50IH0KICAgICcgL3RtcC85OTItb3JpZy5wYXRjaCA+IC90bXAvOTkyLXBwZS1odW5rLnBhdGNoCgogICAgaWYgZ3JlcCAtcSAiaW50IGksIGVycjsiIC90bXAvOTkyLXBwZS1odW5rLnBhdGNoOyB0aGVuCiAgICAgICMgYXdrIOW3suS7jiAtLS0gYS8g6KGM5byA5aeL5o+Q5Y+W77yM5Y6f5paH5Lit55qEIC0tLSBhLyDlkowgKysrIGIvIOWktOWdh+W3suWMheWQq++8jAogICAgICAjIOebtOaOpeiQveebmOWNs+WPr++8jOWIh+WLv+WGjeaJi+WKqOihpSArKysgYi/vvIjkvJrpgKDmiJDph43lpI3lpLTlr7zoh7QgcGF0Y2gg5bqU55So5aSx6LSl77yJ44CCCiAgICAgIGNwIC90bXAvOTkyLXBwZS1odW5rLnBhdGNoICI5OTItbmV0LWFpcm9oYS1wcGUtZmx1c2gtc3JhbS1kZWNsLWZpeC5wYXRjaCIKICAgICAgZWNobyAiW3N0cmlwLXdlZF0g4pyFIOW3sueUn+aIkCBlcnIg5aOw5piO5L+u5aSN6KGl5LiBOiA5OTItbmV0LWFpcm9oYS1wcGUtZmx1c2gtc3JhbS1kZWNsLWZpeC5wYXRjaCIKICAgICAgZ3JlcCAtbiAiaW50IGksIGVycjsiICI5OTItbmV0LWFpcm9oYS1wcGUtZmx1c2gtc3JhbS1kZWNsLWZpeC5wYXRjaCIKICAgIGVsc2UKICAgICAgZWNobyAiW3N0cmlwLXdlZF0g6K2m5ZGKOiA5OTIg5Lit5pyq5om+5YiwIGludCBpLCBlcnI7IOWjsOaYju+8jOS4iua4uOWPr+iDveW3suaUueWKqCIgPiYyCiAgICBmaQogICAgcm0gLWYgL3RtcC85OTItb3JpZy5wYXRjaCAvdG1wLzk5Mi1wcGUtaHVuay5wYXRjaAogIGZpCmVsc2UKICBlY2hvICJbc3RyaXAtd2VkXSDmj5DnpLo6IOacquaJvuWIsCA5OTIg6KGl5LiB77yI5LiK5ri45bey56e76Zmk77yf77yJ77yM5peg6ZyA5o+Q5Y+W5aOw5piO5L+u5aSNIgpmaQoKIyAtLS0gMy4g5aSE55CGIDk5OC0wMe+8iOaUuSBhaXJvaGFfd2VkLmPvvIzor6Xmlofku7bnlLHlt7LliKDpmaTnmoQgOTkwLTAyIOWIm+W7uu+8iS0tLS0tLS0tLS0tCiMgOTk4LTAxIOacieS4pOS4qiBodW5r77yaCiMgICAoYSkgYWlyb2hhX3BwZS5j77ya56aB55SoIEFONzU4MSBMQU4gR0RNIOWHuuWPo+eahCBBSVJPSEFfRk9FX0lCMl9GQVNUX1BBVEgKIyAgICAgICDigJTigJQg57qv5pyJ57q/5L+u5aSN77yM5raI6ZmkIDk4SyBOUFUg5LiK6KGM5ZGo5pyf5oCn56qB5Y+R5Lii5YyF5LiOIFRDUCDlgZzpob/vvIzmnKzlj5jkvZPlv4Xpobvkv53nlZnjgIIKIyAgIChiKSBhaXJvaGFfd2VkLmPvvJpXRUQgdjEg5Lit5pat5o6p56CB5pS555SoIHR4ZnJlZV90Yml0IOKAlOKAlCDku4Xml6Dnur/pnIDopoHvvIzkuKLlvIPjgIIKIyDlpITnkIbmlrnlvI/vvJrmioogOTk4LTAxIOaUueWGmeS4uuWPquWQqyBwcGUuYyDmrrXnmoTooaXkuIHvvIjkv53nlZkgOTk4IOe8luWPt+WJjee8gOS7pee7tOaMgeihpeS4gemhuuW6j++8ieOAggpTUkNfOTk4XzAxPSIiCmZvciBjYW5kIGluIDk5OC0wMS0qLnBhdGNoOyBkbwogIFsgLWUgIiRjYW5kIiBdIHx8IGNvbnRpbnVlCiAgU1JDXzk5OF8wMT0iJGNhbmQiCiAgYnJlYWsKZG9uZQoKaWYgWyAtbiAiJFNSQ185OThfMDEiIF07IHRoZW4KICBjcCAiJFNSQ185OThfMDEiIC90bXAvOTk4LTAxLW9yaWcucGF0Y2gKCiAgIyDmj5Dlj5YgYWlyb2hhX3BwZS5jIOaute+8iOS7jiAtLS0gYS8uLi4vYWlyb2hhX3BwZS5jIOWIsOS4i+S4gOS4qiAtLS0gYS8g5oiW5paH5Lu25pyr5bC+77yJCiAgYXdrICcKICAgIC9eLS0tIGFcL2RyaXZlcnNcL25ldFwvZXRoZXJuZXRcL2Fpcm9oYVwvYWlyb2hhX3BwZVwuYyQvIHsgZm91bmQ9MTsgcHJpbnQ7IG5leHQgfQogICAgZm91bmQgJiYgL14tLS0gYVwvLyB7IGV4aXQgfQogICAgZm91bmQgJiYgL15kaWZmIC0tZ2l0LyAmJiAhL2Fpcm9oYV9wcGVcLmMvIHsgZXhpdCB9CiAgICBmb3VuZCB7IHByaW50IH0KICAnIC90bXAvOTk4LTAxLW9yaWcucGF0Y2ggPiAvdG1wLzk5OC0wMS1wcGUtaHVuay5wYXRjaAoKICBpZiBncmVwIC1xICJBSVJPSEFfRk9FX0lCMl9GQVNUX1BBVEgiIC90bXAvOTk4LTAxLXBwZS1odW5rLnBhdGNoOyB0aGVuCiAgICAjIGF3ayDlt7LljIXlkKsgLS0tIGEvIOS4jiArKysgYi8g5aS077yM55u05o6l6JC955uY77yM5Yu/5YaN6KGl5aS0CiAgICBjcCAvdG1wLzk5OC0wMS1wcGUtaHVuay5wYXRjaCAiJFNSQ185OThfMDEiCiAgICBlY2hvICJbc3RyaXAtd2VkXSDinIUgOTk4LTAxIOW3suWJpeemuyBhaXJvaGFfd2VkLmMgaHVua++8iOivpeaWh+S7tumajyA5OTAtMDIg5LiA5bm25Yig6Zmk77yJIgogICAgZ3JlcCAtbiAiQUlST0hBX0ZPRV9JQjJfRkFTVF9QQVRIIiAiJFNSQ185OThfMDEiCiAgZWxzZQogICAgZWNobyAiW3N0cmlwLXdlZF0g6K2m5ZGKOiA5OTgtMDEg5Lit5pyq5om+5YiwIElCMl9GQVNUX1BBVEgg5L+u5aSN77yM5LiK5ri45Y+v6IO95bey5pS55YqoIiA+JjIKICAgIGVjaG8gIltzdHJpcC13ZWRdIOitpuWRijog5L+d55WZ5Y6fIDk5OC0wMSDooaXkuIHvvIxYRy0xNDBHLU1EIOaehOW7uuWPr+iDveWboOe8uiBhaXJvaGFfd2VkLmMg6ICM5aSx6LSlIiA+JjIKICBmaQogIHJtIC1mIC90bXAvOTk4LTAxLW9yaWcucGF0Y2ggL3RtcC85OTgtMDEtcHBlLWh1bmsucGF0Y2gKZWxzZQogIGVjaG8gIltzdHJpcC13ZWRdIOaPkOekujog5pyq5om+5YiwIDk5OC0wMSDooaXkuIHvvIjkuIrmuLjlt7Lnp7vpmaTvvJ/vvInvvIzml6DpnIDlpITnkIYiCmZpCgplY2hvICJbc3RyaXAtd2VkXSA9PT0g5Yml56a75ZCO5Ymp5L2ZIFdFRCDnm7jlhbPooaXkuIEgPT09IgpscyB8IGdyZXAgLUUgIl45OVswLTldIiB8fCBlY2hvICLvvIjml6AgOTkwLTk5OSDooaXkuIHvvIkiCmVjaG8gIltzdHJpcC13ZWRdIOWujOaIkCIK
+#!/usr/bin/env bash
+# ==============================================================================
+# patch-strip-wed.sh — 为无无线的 XG-140G-MD 剥离 WED/WiFi 内核补丁
+#
+# 背景：
+#   XG-140G-MD 无 WiFi 硬件，WED（Wireless Ethernet Dispatch）/MT7916 NPU 卸载
+#   补丁对它无用，且会引入无线相关依赖。但上游补丁栈存在依赖关系：
+#     - 991 补丁删除了 airoha_ppe_flush_sram_entries 里的局部 `int err` 声明，
+#       依赖 992 补丁把外层声明补成 `int i, err;`。
+#     - 992 同时干两件事：(a) ppe.c 的 err 声明修复（有线也需要）
+#                        (b) airoha_wed.c 的 WED 适配（仅无线需要）
+#   若简单删掉 992，991 会编译失败：`airoha_ppe.c:1647: 'err' undeclared`。
+#
+# 方案：
+#   1. 删掉纯 WED/WiFi 补丁：990-01, 990-02, 992, 993, 994, 996, 997,
+#      998-10/11/12（direct intra-bss offload，依赖 airoha_wed.c 与 airoha_intra_template）、
+#      998-14（IPv6 WED/bridge SMAC，第 9 参数 is_bridge 与 WED 分支依赖前述补丁）、
+#      998-16（WED SER IRQ/WDMA restart，仅改 airoha_wed.c）
+#   2. 从上游 992 里动态提取 ppe.c 的 err 声明修复 hunk，另存为独立补丁放回。
+#      动态提取（而非硬编码）避免上游 airoha_ppe.c 行号漂移导致补丁失效。
+#
+#   3. 998-01 同时改 airoha_ppe.c 与 airoha_wed.c：
+#        - airoha_wed.c 由 990-02 新建（唯一创建者），本变体已删 990-02，
+#          该文件不存在 → 整块补丁无法应用。
+#        - 但它的 airoha_ppe.c 段（禁用 AN7581 LAN GDM 出口的 IB2_FAST_PATH）
+#          是纯有线修复，XG-140G-MD 同样需要。
+#      故与 992 同法：从 998-01 里提取 airoha_ppe.c 段，另存为独立补丁放回。
+#
+# 用法：bash scripts/patch-strip-wed.sh <源码根路径>
+# ==============================================================================
+set -euo pipefail
+
+ROOT="${1:-.}"
+cd "$ROOT"
+
+PATCH_DIR="target/linux/airoha/patches-6.18"
+[ -d "$PATCH_DIR" ] || { echo "[strip-wed] 缺少 $PATCH_DIR" >&2; exit 1; }
+
+echo "[strip-wed] 源码根: $(pwd)"
+
+cd "$PATCH_DIR"
+
+# --- 1. 删除纯 WED/WiFi 补丁 --------------------------------------------------
+WED_PATCHES=(
+  "990-01-net-ethernet-share-mtk-wed-ops-and-private-header.patch"
+  "990-02-net-airoha-add-AN7581-WED-support.patch"
+  "992-net-airoha-wed-fix-6.18.60-adaptations.patch"
+  "993-net-airoha-npu-wlan-offload-compat.patch"
+  "994-net-airoha-npu-mt7916-98k-rx-compat.patch"
+  "996-net-airoha-fix-an7581-wlan-rx-ppe-fastpath-and-qdma-cngst.patch"
+  "996-net-airoha-fix-ipv6-wed-and-bridge-smac.patch"
+  "997-net-airoha-wed-fix-ser-irq-and-wdma-restart.patch"
+  "998-10-net-airoha-add-direct-intra-bss-ppe-offload.patch"
+  "998-11-net-airoha-extend-direct-intra-bss-offload-to-ipv6.patch"
+  "998-12-net-airoha-extend-direct-intra-bss-offload-to-udp.patch"
+  "998-14-net-airoha-fix-ipv6-wed-and-bridge-smac.patch"
+  "998-16-net-airoha-wed-fix-ser-irq-and-wdma-restart.patch"
+)
+
+SRC_992=""
+for p in "${WED_PATCHES[@]}"; do
+  if [ -f "$p" ]; then
+    [ "$p" = "992-net-airoha-wed-fix-6.18.60-adaptations.patch" ] && SRC_992="$p"
+    rm -v "$p"
+  else
+    echo "[strip-wed] 提示: $p 不存在（上游可能已改名/移除），跳过"
+  fi
+done
+
+# --- 2. 从 992 提取 ppe.c 的 err 声明修复 hunk --------------------------------
+if [ -n "$SRC_992" ]; then
+  # 992 原文件已被 rm，需从 git 恢复读取（CI 里源码是 clone 的，git show 可用）
+  if git show "HEAD:target/linux/airoha/patches-6.18/$SRC_992" > /tmp/992-orig.patch 2>/dev/null; then
+    :
+  elif [ -f "$SRC_992" ]; then
+    cp "$SRC_992" /tmp/992-orig.patch
+  else
+    echo "[strip-wed] 警告: 无法读取原始 992 补丁内容，尝试通配匹配" >&2
+    git show "HEAD:target/linux/airoha/patches-6.18/992-net-airoha-wed-fix-6.18.60-adaptations.patch" > /tmp/992-orig.patch 2>/dev/null || true
+  fi
+
+  if [ -s /tmp/992-orig.patch ]; then
+    # 提取 airoha_ppe.c 段（从 --- a/.../airoha_ppe.c 到下一个 --- a/ 或文件末尾）
+    awk '
+      /^--- a\/drivers\/net\/ethernet\/airoha\/airoha_ppe\.c$/ { found=1; print; next }
+      found && /^--- a\// { exit }
+      found && /^diff --git/ && !/airoha_ppe\.c/ { exit }
+      found { print }
+    ' /tmp/992-orig.patch > /tmp/992-ppe-hunk.patch
+
+    if grep -q "int i, err;" /tmp/992-ppe-hunk.patch; then
+      # awk 已从 --- a/ 行开始提取，原文中的 --- a/ 和 +++ b/ 头均已包含，
+      # 直接落盘即可，切勿再手动补 +++ b/（会造成重复头导致 patch 应用失败）。
+      cp /tmp/992-ppe-hunk.patch "992-net-airoha-ppe-flush-sram-decl-fix.patch"
+      echo "[strip-wed] ✅ 已生成 err 声明修复补丁: 992-net-airoha-ppe-flush-sram-decl-fix.patch"
+      grep -n "int i, err;" "992-net-airoha-ppe-flush-sram-decl-fix.patch"
+    else
+      echo "[strip-wed] 警告: 992 中未找到 int i, err; 声明，上游可能已改动" >&2
+    fi
+    rm -f /tmp/992-orig.patch /tmp/992-ppe-hunk.patch
+  fi
+else
+  echo "[strip-wed] 提示: 未找到 992 补丁（上游已移除？），无需提取声明修复"
+fi
+
+# --- 3. 处理 998-01（改 airoha_wed.c，该文件由已删除的 990-02 创建）-----------
+# 998-01 有两个 hunk：
+#   (a) airoha_ppe.c：禁用 AN7581 LAN GDM 出口的 AIROHA_FOE_IB2_FAST_PATH
+#       —— 纯有线修复，消除 98K NPU 上行周期性突发丢包与 TCP 停顿，本变体必须保留。
+#   (b) airoha_wed.c：WED v1 中断掩码改用 txfree_tbit —— 仅无线需要，丢弃。
+# 处理方式：把 998-01 改写为只含 ppe.c 段的补丁（保留 998 编号前缀以维持补丁顺序）。
+SRC_998_01=""
+for cand in 998-01-*.patch; do
+  [ -e "$cand" ] || continue
+  SRC_998_01="$cand"
+  break
+done
+
+if [ -n "$SRC_998_01" ]; then
+  cp "$SRC_998_01" /tmp/998-01-orig.patch
+
+  # 提取 airoha_ppe.c 段（从 --- a/.../airoha_ppe.c 到下一个 --- a/ 或文件末尾）
+  awk '
+    /^--- a\/drivers\/net\/ethernet\/airoha\/airoha_ppe\.c$/ { found=1; print; next }
+    found && /^--- a\// { exit }
+    found && /^diff --git/ && !/airoha_ppe\.c/ { exit }
+    found { print }
+  ' /tmp/998-01-orig.patch > /tmp/998-01-ppe-hunk.patch
+
+  if grep -q "AIROHA_FOE_IB2_FAST_PATH" /tmp/998-01-ppe-hunk.patch; then
+    # awk 已包含 --- a/ 与 +++ b/ 头，直接落盘，勿再补头
+    cp /tmp/998-01-ppe-hunk.patch "$SRC_998_01"
+    echo "[strip-wed] ✅ 998-01 已剥离 airoha_wed.c hunk（该文件随 990-02 一并删除）"
+    grep -n "AIROHA_FOE_IB2_FAST_PATH" "$SRC_998_01"
+  else
+    echo "[strip-wed] 警告: 998-01 中未找到 IB2_FAST_PATH 修复，上游可能已改动" >&2
+    echo "[strip-wed] 警告: 保留原 998-01 补丁，XG-140G-MD 构建可能因缺 airoha_wed.c 而失败" >&2
+  fi
+  rm -f /tmp/998-01-orig.patch /tmp/998-01-ppe-hunk.patch
+else
+  echo "[strip-wed] 提示: 未找到 998-01 补丁（上游已移除？），无需处理"
+fi
+
+echo "[strip-wed] === 剥离后剩余 WED 相关补丁 ==="
+ls | grep -E "^99[0-9]" || echo "（无 990-999 补丁）"
+echo "[strip-wed] 完成"
