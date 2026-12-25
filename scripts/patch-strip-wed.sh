@@ -30,6 +30,12 @@
 #      hunk #1 直接替换这段代码；整块删除 996 会导致 998-13 Hunk #1 FAILED。
 #      故提取其 QDMA 拥塞阈值 hunk 另存为独立补丁放回（见步骤 2.5）。
 #
+#   5. 998-10 的 airoha_ppe.c 头部 hunk 插入了 <linux/jhash.h> 与
+#      <linux/seq_file.h>，上游 999-03 的 hunk #1 以这两行为既有上下文；
+#      整块删除 998-10 会导致 999-03 "Hunk #1 FAILED at 5"。
+#      故只提取 998-10 的首个 include hunk 另存为独立补丁放回（见步骤 3.5），
+#      不引入任何 WED/intra-bss 卸载逻辑。
+#
 # 用法：bash scripts/patch-strip-wed.sh <源码根路径>
 # ==============================================================================
 set -euo pipefail
@@ -176,6 +182,39 @@ if [ -n "$SRC_998_01" ]; then
   rm -f /tmp/998-01-orig.patch /tmp/998-01-ppe-hunk.patch
 else
   echo "[strip-wed] 提示: 未找到 998-01 补丁（上游已移除？），无需处理"
+fi
+
+# --- 3.5 保留 998-10 的 airoha_ppe.c 头部 include hunk -----------------------
+# 上游 999-03-net-airoha-learn-dsfield-per-direction.patch 的 hunk #1 把
+# 998-10 插入的 <linux/jhash.h> / <linux/seq_file.h> 当作既有上下文；
+# 整块删除 998-10 会导致 "Hunk #1 FAILED at 5"。
+# 这里仅提取 998-10 第一个 hunk（纯头文件依赖），按原 998-10 排序位置放回，
+# 不引入 WED / direct intra-bss offload 逻辑。
+SRC_998_10=""
+for cand in 998-10-*.patch; do
+  [ -e "$cand" ] || continue
+  SRC_998_10="$cand"
+  break
+done
+
+ORIG_998_10="target/linux/airoha/patches-6.18/${SRC_998_10:-998-10-net-airoha-add-direct-intra-bss-ppe-offload.patch}"
+if git show "HEAD:$ORIG_998_10" > /tmp/998-10-orig.patch 2>/dev/null && [ -s /tmp/998-10-orig.patch ]; then
+  awk '
+    /^--- a\/drivers\/net\/ethernet\/airoha\/airoha_ppe\.c$/ { found=1; hdr=1 }
+    found && hdr && /^\+\+\+ b\// { hdr=0; print; next }
+    found && /^@@ / { hunks++; if (hunks > 1) exit }
+    found { print }
+  ' /tmp/998-10-orig.patch > /tmp/998-10-include-hunk.patch
+  if grep -q "+#include <linux/jhash.h>" /tmp/998-10-include-hunk.patch \
+     && grep -q "+#include <linux/seq_file.h>" /tmp/998-10-include-hunk.patch; then
+    cp /tmp/998-10-include-hunk.patch "998-10-net-airoha-ppe-include-deps.patch"
+    echo "[strip-wed] ✅ 已保留 998-10 的 ppe.c include hunk（供 999-03 上下文匹配）"
+  else
+    echo "[strip-wed] 警告: 未从 998-10 提取到 jhash/seq_file include hunk，999-03 可能失败" >&2
+  fi
+  rm -f /tmp/998-10-orig.patch /tmp/998-10-include-hunk.patch
+else
+  echo "[strip-wed] 提示: 无法读取原始 998-10 补丁（上游可能已移除）" >&2
 fi
 
 echo "[strip-wed] === 剥离后剩余 WED 相关补丁 ==="
