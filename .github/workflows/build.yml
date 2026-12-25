@@ -58,6 +58,7 @@ jobs:
           # 拉取上游最新 commit（用 GitHub API，深度信息足够）
           JSON=$(curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors \
             -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${{ github.token }}" \
             "https://api.github.com/repos/wuziwei/ponwrt-AN7581/commits/${IN_REF}")
           SHA=$(printf '%s' "$JSON" | python3 -c 'import json,sys; print(json.load(sys.stdin)["sha"])')
           DATE=$(printf '%s' "$JSON" | python3 -c 'import json,sys; print(json.load(sys.stdin)["commit"]["committer"]["date"])')

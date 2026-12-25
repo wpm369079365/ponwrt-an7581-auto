@@ -26,6 +26,10 @@
 #          是纯有线修复，XG-140G-MD 同样需要。
 #      故与 992 同法：从 998-01 里提取 airoha_ppe.c 段，另存为独立补丁放回。
 #
+#   4. 996 的 airoha_eth.c 段包含 QDMA LAN/WAN SRAM 动态拥塞阈值，998-13 的
+#      hunk #1 直接替换这段代码；整块删除 996 会导致 998-13 Hunk #1 FAILED。
+#      故提取其 QDMA 拥塞阈值 hunk 另存为独立补丁放回（见步骤 2.5）。
+#
 # 用法：bash scripts/patch-strip-wed.sh <源码根路径>
 # ==============================================================================
 set -euo pipefail
@@ -101,6 +105,39 @@ if [ -n "$SRC_992" ]; then
   fi
 else
   echo "[strip-wed] 提示: 未找到 992 补丁（上游已移除？），无需提取声明修复"
+fi
+
+# --- 2.5 从 996 提取纯有线 QDMA SRAM 拥塞阈值 hunk ----------------------------
+# 上游 996 同时改 airoha_eth.c（QDMA LAN/WAN SRAM 动态阈值，纯有线所需）、
+# airoha_ppe.c 与 airoha_wed.c（WED/WiFi）。998-13 的 hunk #1 直接替换 996
+# 引入的 `if (num_desc != 0x4000) { thresholds[0].max = (num_desc * 9) / 10; ... }`
+# 代码块；若整块删除 996，998-13 必然 Hunk #1 FAILED。
+# 故提取 996 的 airoha_eth.c 中 QDMA 拥塞阈值 hunk（跳过 593 行 FE PCE
+# 组播拷贝改动），另存为独立补丁放回 996 位置，维持补丁顺序。
+SRC_996=""
+for cand in 996-*.patch; do
+  [ -e "$cand" ] || continue
+  SRC_996="$cand"
+  break
+done
+ORIG_996="target/linux/airoha/patches-6.18/${SRC_996:-996-net-airoha-fix-an7581-wlan-rx-ppe-fastpath-and-qdma-cngst.patch}"
+if git show "HEAD:$ORIG_996" > /tmp/996-orig.patch 2>/dev/null && [ -s /tmp/996-orig.patch ]; then
+  awk '
+    /^--- a\/drivers\/net\/ethernet\/airoha\/airoha_eth\.c$/ { found=1; print; next }
+    found && /^--- a\// { exit }
+    found && /^@@ -593,/ { skip=1; next }
+    found && /^@@ / { skip=0 }
+    found && !skip { print }
+  ' /tmp/996-orig.patch > /tmp/996-qdma-hunk.patch
+  if grep -q "thresholds\[0\].max = (num_desc \* 9) / 10" /tmp/996-qdma-hunk.patch; then
+    cp /tmp/996-qdma-hunk.patch "996-net-airoha-qdma-sram-cngst.patch"
+    echo "[strip-wed] ✅ 996 已剥离 WED 段，仅保留 QDMA SRAM 拥塞阈值修复"
+  else
+    echo "[strip-wed] 警告: 未从 996 提取到 QDMA 阈值 hunk，998-13 可能失败" >&2
+  fi
+  rm -f /tmp/996-orig.patch /tmp/996-qdma-hunk.patch
+else
+  echo "[strip-wed] 提示: 无法读取原始 996 补丁（上游可能已移除）" >&2
 fi
 
 # --- 3. 处理 998-01（改 airoha_wed.c，该文件由已删除的 990-02 创建）-----------
