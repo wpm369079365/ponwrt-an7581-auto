@@ -12,7 +12,7 @@
 #   若简单删掉 992，991 会编译失败：`airoha_ppe.c:1647: 'err' undeclared`。
 #
 # 方案：
-#   1. 删掉纯 WED/WiFi 补丁：990-01, 990-02, 992, 993, 994, 996, 997,
+#   1. 删掉纯 WED/WiFi 补丁：990-01, 990-02, 992, 994, 996, 997,
 #      998-10/11/12（direct intra-bss offload，依赖 airoha_wed.c 与 airoha_intra_template）、
 #      998-14（IPv6 WED/bridge SMAC，第 9 参数 is_bridge 与 WED 分支依赖前述补丁）、
 #      998-16（WED SER IRQ/WDMA restart，仅改 airoha_wed.c）
@@ -36,6 +36,14 @@
 #      故只提取 998-10 的首个 include hunk 另存为独立补丁放回（见步骤 3.5），
 #      不引入任何 WED/intra-bss 卸载逻辑。
 #
+#   6. 993 虽名为 npu-wlan-offload-compat，实际只修改头文件
+#      include/linux/soc/airoha/airoha_offload.h：定义 AIROHA_PPE_RX_GEM_NONE、
+#      airoha_ppe_dev.ops.check_skb_reason 成员与内联 helper（无任何 .c 逻辑）。
+#      保留的纯有线补丁 998-04 会实现并赋值 ops.check_skb_reason、引用该宏；
+#      删掉 993 会导致编译报 'AIROHA_PPE_RX_GEM_NONE' undeclared 与
+#      'struct <anonymous>' has no member named 'check_skb_reason'。
+#      故 993 必须保留（仅头文件声明，不引入 WED 逻辑）。
+#
 # 用法：bash scripts/patch-strip-wed.sh <源码根路径>
 # ==============================================================================
 set -euo pipefail
@@ -55,7 +63,6 @@ WED_PATCHES=(
   "990-01-net-ethernet-share-mtk-wed-ops-and-private-header.patch"
   "990-02-net-airoha-add-AN7581-WED-support.patch"
   "992-net-airoha-wed-fix-6.18.60-adaptations.patch"
-  "993-net-airoha-npu-wlan-offload-compat.patch"
   "994-net-airoha-npu-mt7916-98k-rx-compat.patch"
   "996-net-airoha-fix-an7581-wlan-rx-ppe-fastpath-and-qdma-cngst.patch"
   "996-net-airoha-fix-ipv6-wed-and-bridge-smac.patch"
